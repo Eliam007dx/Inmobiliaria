@@ -1,0 +1,594 @@
+:root {
+    --principal:#ffebcd;
+    --darker:#202020; 
+    --claro:#ffffff;
+    --grisito:#ccc;
+    --lightazul:#14cfef;
+    --darkrojo:#9f0404;
+}
+
+body {
+  background-color: var(--principal);
+  color: var(--oscuro);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+/*////////RECARGA SUAVE DE PAGES////////*/
+.page {
+  animation: fadeIn 0.5s ease;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+
+  background: linear-gradient(90deg, #202020, #ffffff);
+  background-size: 300%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: colorFlow 7s linear infinite;
+}
+
+@keyframes colorFlow {
+
+  0% {
+    background-position: 0%;
+  }
+
+  100% {
+    background-position: 300%;
+  }
+
+}
+
+.PRE h2 {
+  text-align: center ;
+  font-weight: bolder;
+}
+ h2 {
+  text-align: center;
+  margin-bottom: 5rem;
+
+ }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*//////// FIN DE RECARGA SUAVE DE PAGES////////*/
+
+/*CONFIGURACION DE NAV VAR*/
+.nav-links {
+  display: flex;
+  justify-content: center ; /* Los manda a la derecha */
+  align-items: center;
+  gap: 30px; /* Espacio entre enlaces */
+  background: linear-gradient(to right, #202020, #ccc);
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 8px 15px;
+  transition: 0.3s ease;
+
+}
+
+.nav-links a:hover {
+  color: var(--principal);
+  transform: translate(100);
+}
+/*FIN DE CONFIGURACION DE NAV VAR*/
+
+/* ================= HERO ================= */
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #202020, #3a3a3a);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ================= PROYECTOS ================= */
+
+.proyectos {
+  padding: 60px 10%;
+}
+
+.proyectos h2 {
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+
+/* CONTENEDOR FLEX */
+.contenedor-proyectos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+
+}
+
+/* ================= CARD ================= */
+
+.card {
+  background: #202020;
+  width: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease,
+   box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+
+}
+
+
+/* EFECTO HOVER GENERAL */
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  outline: solid #ccc;
+}
+
+
+/* ================= IMAGEN ================= */
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+
+}
+
+
+/* ZOOM SUAVE */
+.card:hover img {
+  transform: scale(1.1);
+}
+
+
+/* ================= TEXTO ================= */
+
+.card h3 {
+  padding: 15px 15px 5px 15px;
+  margin: 0;
+  font-size: 20px;
+  transition: color 0.3s ease;
+  color: #14cfef;
+
+}
+
+.card p {
+  padding: 0 15px 20px 15px;
+  margin: 0;
+  color:#ffffff;
+  transition: transform 0.3s ease;
+}
+
+
+/* EFECTO TEXTO HOVER */
+
+.card:hover h3 {
+  color:var(--principal);
+}
+
+.card:hover p {
+  transform: translateX(5px);
+}
+
+
+/*============= SECCION DE OCULTAR CONTENIDO ========*/
+/* ocultar checkbox */
+#toggleEquipo {
+  display: none;
+}
+
+/* CONTENEDOR FLEX */
+.Interiores {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+
+}
+.cards {
+  background: #202020;
+  width: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease,
+   box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+
+}
+.cards img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+
+}
+
+/* ZOOM SUAVE */
+.cards:hover img {
+  transform: scale(1.1);
+}
+/*============= Fin SECCION DE OCULTAR CONTENIDO ========*/
+
+
+/* botón */
+.btn-equipo {
+  display: block;
+  width: fit-content;
+  margin: 30px auto;
+  padding: 12px 25px;
+
+  background: #202020;
+  color: white;
+  font-weight: bold;
+
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.btn-equipo:hover {
+  background: #14cfef;
+  transform: scale(1.05);
+}
+
+
+/* contenido oculto por defecto */
+.Interiores {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+/* cuando se presiona el botón */
+#toggleEquipo:checked ~ .Interiores {
+  
+  max-height: 500px;
+  opacity: 1;
+}
+/*============ FIN DE SECCION DE OCULTAR CONTENIDO=======*/
+
+/*============ BOTON DE CARDS=======*/
+.PZ {
+ display: block;
+  width: fit-content;
+  margin: 20px auto; /* ESTA LINEA lo centra */
+  padding: 12px 25px;
+  background: green;
+  color: #202020;
+  font-weight: bold;
+  border-radius: 4cm;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.PZ:hover {
+  background: var(--principal);
+  transform: scale(1.05);
+}
+/*============ FIN BOTON DE CARDS=======*/
+
+
+
+
+/* Configuración general del footer */
+.simple-footer {
+  background-color: #202020;
+  display: flex;
+  flex-direction: column; /* ← coloca todo en columna */
+  align-items: center; /* ← centra horizontalmente */
+  justify-content: center;
+  padding: 15px;
+  gap: 15px; /* ← espacio entre links y texto */
+  margin-top:1cm;
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-family: sans-serif;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* TEXTO debajo de los links */
+.simple-footer p {
+  color: #ffffff;
+  font-size: medium;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* TABLET (768px - 1024px) */
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .proyectos {
+    padding: 40px 5%;
+  }
+  
+  .contenedor-proyectos {
+    gap: 25px;
+  }
+  
+  .card {
+    width: 280px;
+  }
+  
+  .cards {
+    width: 250px;
+  }
+  
+  h2 {
+    margin-bottom: 3rem;
+  }
+}
+
+/* MÓVIL (hasta 768px) */
+@media (max-width: 768px) {
+  /* Navegación */
+  .nav-links {
+    gap: 15px;
+    padding: 10px 5px;
+    flex-wrap: wrap;
+  }
+  
+  .nav-links a {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  
+  /* Hero */
+  .hero {
+    padding: 60px 15px;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  
+  /* Proyectos */
+  .proyectos {
+    padding: 30px 5%;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+    padding: 0 15px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 0 15px;
+  }
+  
+  .proyectos h2 {
+    margin-top: 30px;
+  }
+  
+  /* Cards */
+  .contenedor-proyectos {
+    gap: 20px;
+    padding: 0 10px;
+  }
+  
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .card h3 {
+    font-size: 18px;
+  }
+  
+  .card p {
+    font-size: 14px;
+  }
+  
+  /* Interiores */
+  .Interiores {
+    gap: 20px;
+    padding: 0 10px;
+  }
+  
+  .cards {
+    width: 100%;
+    max-width: 320px;
+  }
+  
+  /* Botones */
+  .btn-equipo {
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .PZ {
+    margin: 15px auto;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  /* Footer */
+  .footer-links {
+    gap: 15px;
+    flex-direction: column;
+  }
+  
+  .footer-links a {
+    font-size: 14px;
+  }
+  
+  .simple-footer p {
+    font-size: 14px;
+  }
+  
+  .simple-footer {
+    margin-top: 2rem;
+    padding: 20px 10px;
+  }
+}
+
+/* MÓVIL PEQUEÑO (hasta 480px) */
+@media (max-width: 480px) {
+  /* Hero */
+  .hero {
+    padding: 40px 10px;
+  }
+  
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  
+  .hero p {
+    font-size: 13px;
+  }
+  
+  /* Títulos */
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Proyectos */
+  .proyectos {
+    padding: 20px 3%;
+  }
+  
+  /* Cards */
+  .card {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .card img {
+    height: 180px;
+  }
+  
+  .card h3 {
+    font-size: 16px;
+    padding: 12px 12px 5px 12px;
+  }
+  
+  .card p {
+    font-size: 13px;
+    padding: 0 12px 15px 12px;
+  }
+  
+  /* Interiores */
+  .cards {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .cards img {
+    height: 180px;
+  }
+  
+  /* Navegación */
+  .nav-links {
+    gap: 8px;
+  }
+  
+  .nav-links a {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  
+  /* Botones */
+  .btn-equipo,
+  .PZ {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  /* Footer */
+  .simple-footer {
+    padding: 15px 5px;
+  }
+  
+  .footer-links a {
+    font-size: 13px;
+  }
+  
+  .simple-footer p {
+    font-size: 13px;
+  }
+}
+
+/* EXTRA: Para pantallas muy anchas */
+@media (min-width: 1400px) {
+  .proyectos {
+    padding: 80px 15%;
+  }
+  
+  .contenedor-proyectos {
+    gap: 40px;
+  }
+  
+  .card {
+    width: 320px;
+  }
+}
